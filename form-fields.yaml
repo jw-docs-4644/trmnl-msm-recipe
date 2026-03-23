@@ -1,0 +1,40 @@
+- keyname: organization_id
+  field_type: string
+  name: District ID
+  description: "Your district's organization ID number"
+  help_text: "Find this in the URL at menus.healthepro.com (e.g. 1252)"
+
+- keyname: site_id
+  field_type: string
+  name: School ID
+  description: "Your school's site ID number"
+  help_text: "Find this in the URL when viewing your school's menu"
+
+- keyname: menu_id
+  field_type: string
+  name: Menu ID
+  description: "The menu ID number (e.g. lunch menu)"
+  help_text: "Find this in the URL when viewing a specific menu"
+
+- keyname: site_name
+  field_type: string
+  name: Display Name
+  description: "Custom label for the school"
+  optional: true
+
+- keyname: menu_name
+  field_type: string
+  name: Menu Label
+  description: "Label for the menu (defaults to Lunch)"
+  optional: true
+  default: Lunch
+
+- keyname: display_mode
+  field_type: select
+  name: Display Mode
+  description: "How many days to show"
+  options:
+    - Today only: today
+    - Today & Tomorrow: today_tomorrow
+    - Full week (Mon-Fri): week
+  default: today

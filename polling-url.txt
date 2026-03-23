@@ -1,0 +1,1 @@
+https://trmnl-msm-recipe.doc-design.workers.dev/menu?org={{organization_id}}&site={{site_id}}&menu={{menu_id}}&display={{display_mode}}&site_name={{site_name}}&menu_name={{menu_name}}
