@@ -1,20 +1,9 @@
-- keyname: organization_id
-  field_type: string
-  name: District ID
-  description: "Your district's organization ID number"
-  help_text: "Find this in the URL at menus.healthepro.com (e.g. 1252)"
-
-- keyname: site_id
-  field_type: string
-  name: School ID
-  description: "Your school's site ID number"
-  help_text: "Find this in the URL when viewing your school's menu"
-
-- keyname: menu_id
-  field_type: string
-  name: Menu ID
-  description: "The menu ID number (e.g. lunch menu)"
-  help_text: "Find this in the URL when viewing a specific menu"
+- keyname: school_ids
+  field_type: text
+  name: School IDs
+  description: '<a href="https://doc-design.dev/portfolio/trmnl-msm/" target="_blank">Look up your IDs</a>, then paste the result here'
+  help_text: "Paste the comma-separated IDs from the lookup tool (district, school, menu)"
+  optional: true
 
 - keyname: site_name
   field_type: string

@@ -14,6 +14,10 @@
  */
 
 const BASE_URL = "https://menus.healthepro.com/api";
+const API_HEADERS = {
+  Accept: "application/json",
+  "User-Agent": "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0",
+};
 
 export default {
   async fetch(request) {
@@ -57,12 +61,11 @@ export default {
 // --- Main menu endpoint ---
 
 async function handleMenu(params) {
-  const orgId = params.get("org");
-  const siteId = params.get("site");
-  const menuId = params.get("menu");
+  // Parse school_ids as comma-separated: "orgId,siteId,menuId"
+  const [orgId, siteId, menuId] = (params.get("school_ids") || "").split(",").map(s => s.trim());
 
   if (!orgId || !siteId || !menuId) {
-    return jsonResponse({ error: "Missing required params: org, site, menu" }, 400);
+    return jsonResponse({ error: "Missing required params: paste the ID block into School IDs" }, 400);
   }
 
   const siteName = params.get("site_name") || await fetchSiteName(orgId, siteId) || "School";
@@ -124,7 +127,7 @@ async function handleMenu(params) {
 
 async function handleListOrgs(params) {
   const resp = await fetch(`${BASE_URL}/organizations`, {
-    headers: { Accept: "application/json" },
+    headers: API_HEADERS,
   });
   if (!resp.ok) {
     return jsonResponse({ error: `MSM API returned ${resp.status}` }, 502);
@@ -148,7 +151,7 @@ async function handleListOrgs(params) {
 
 async function handleListSites(orgId) {
   const resp = await fetch(`${BASE_URL}/organizations/${orgId}/sites/list`, {
-    headers: { Accept: "application/json" },
+    headers: API_HEADERS,
   });
   if (!resp.ok) {
     return jsonResponse({ error: `MSM API returned ${resp.status}` }, 502);
@@ -162,7 +165,7 @@ async function handleListSites(orgId) {
 
 async function handleListMenus(orgId, siteId) {
   const resp = await fetch(`${BASE_URL}/organizations/${orgId}/sites/${siteId}/menus`, {
-    headers: { Accept: "application/json" },
+    headers: API_HEADERS,
   });
   if (!resp.ok) {
     return jsonResponse({ error: `MSM API returned ${resp.status}` }, 502);
@@ -178,7 +181,7 @@ async function handleListMenus(orgId, siteId) {
 
 async function fetchSiteName(orgId, siteId) {
   const resp = await fetch(`${BASE_URL}/organizations/${orgId}/sites/${siteId}`, {
-    headers: { Accept: "application/json" },
+    headers: API_HEADERS,
   });
   if (!resp.ok) return null;
   const json = await resp.json();
@@ -188,7 +191,7 @@ async function fetchSiteName(orgId, siteId) {
 async function fetchDateOverwrites(orgId, menuId, year, month) {
   const resp = await fetch(
     `${BASE_URL}/organizations/${orgId}/menus/${menuId}/year/${year}/month/${month}/date_overwrites`,
-    { headers: { Accept: "application/json" } }
+    { headers: API_HEADERS }
   );
   if (!resp.ok) return [];
   const json = await resp.json();
